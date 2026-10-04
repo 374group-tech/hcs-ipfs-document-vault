@@ -41,8 +41,20 @@ Tested with **create-scaffold-hbar 0.4.1** (see [Status](#status--roadmap)); CI 
 
 Exact commands judges and developers can paste. Full click-through: [docs/DEMO.md](./docs/DEMO.md) · ops detail: [RUNBOOK.md](./RUNBOOK.md).
 
+**No account? Start here (~2 min, read-only, no `.env`).** Verify the live testnet anchor on topic [`0.0.10600873`](https://hashscan.io/testnet/topic/0.0.10600873/messages) against the bundled original and a tampered copy:
+
 ```bash
-# 0) clone / scaffold, then from this repo root:
+npm create scaffold-hbar@latest -- vault-app --template 374group-tech/hcs-ipfs-document-vault -f nextjs-app -s hardhat --package-manager npm --ci --skip-hedera-skills
+cd vault-app                 # (or: git clone https://github.com/374group-tech/hcs-ipfs-document-vault && cd hcs-ipfs-document-vault && npm install)
+CID=bafkreihbeveqd5e6z7sry2zjyxqfzzjcoc6efxnj4isnb47tyt5xnedlru
+npm run verify:proof -- $CID --topic 0.0.10600873 --sequence 5 --file docs/examples/agreement-seq5.txt           # verdict=match, exit 0
+npm run verify:proof -- $CID --topic 0.0.10600873 --sequence 5 --file docs/examples/agreement-seq5-tampered.txt  # verdict=hash-mismatch, exit 2
+```
+
+**Full path with a funded testnet account** ([faucet](https://portal.hedera.com/faucet)):
+
+```bash
+# 0) from the scaffolded app (cd vault-app) or repo root:
 cp .env.example .env
 cp packages/nextjs/.env.example packages/nextjs/.env.local
 # Edit .env — required for live attest:
